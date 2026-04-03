@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priyam Makwana – UI/UX Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --surface: #141416;
+    --surface2: #1c1c1f;
+    --border: #2a2a2e;
+    --accent: #f5a623;
+    --accent2: #ff6b35;
+    --text: #e8e8ec;
+    --muted: #6b6b7a;
+    --muted2: #9999aa;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .resume-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    animation: fadeIn 0.8s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: end;
+    padding: 52px 52px 44px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px 20px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(245,166,35,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 28px; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(44px, 7vw, 72px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    margin-bottom: 18px;
+  }
+
+  .hero-name span {
+    -webkit-text-stroke: 1px var(--accent);
+    color: transparent;
+  }
+
+  .hero-bio {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--muted2);
+    max-width: 460px;
+    font-weight: 300;
+  }
+
+  .hero-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .contact-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-size: 13px;
+    color: var(--muted2);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .contact-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+  .contact-pill svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* ── AVAILABILITY BADGE ── */
+  .avail-bar {
+    background: linear-gradient(90deg, rgba(245,166,35,0.08) 0%, transparent 100%);
+    border-left: 3px solid var(--accent);
+    padding: 12px 52px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 1.8s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  /* ── MAIN GRID ── */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 20px 20px;
+    overflow: hidden;
+  }
+
+  .col-left { padding: 44px 44px 44px 52px; border-right: 1px solid var(--border); }
+  .col-right { padding: 44px 36px; background: var(--surface); }
+
+  /* ── SECTION HEADERS ── */
+  .sec-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .sec-tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .sec-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* ── EXPERIENCE ── */
+  .exp-list { display: flex; flex-direction: column; gap: 36px; margin-bottom: 48px; }
+
+  .exp-item { position: relative; padding-left: 20px; }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(245,166,35,0.15);
+  }
+
+  .exp-item::after {
+    content: '';
+    position: absolute;
+    left: 2.5px; top: 20px;
+    width: 1px;
+    height: calc(100% + 30px);
+    background: linear-gradient(to bottom, var(--border), transparent);
+  }
+
+  .exp-item:last-child::after { display: none; }
+
+  .exp-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .exp-period {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    background: rgba(245,166,35,0.1);
+    padding: 3px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .exp-company {
+    font-size: 13px;
+    color: var(--muted2);
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+
+  .exp-bullets li {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--muted2);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 11px;
+    top: 2px;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+
+  .skill-tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--muted2);
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .skill-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(245,166,35,0.06);
+  }
+
+  .skill-tag.highlight {
+    border-color: rgba(245,166,35,0.4);
+    background: rgba(245,166,35,0.08);
+    color: var(--accent);
+  }
+
+  /* ── RIGHT COL ── */
+  .right-section { margin-bottom: 36px; }
+
+  /* ── EDU ── */
+  .edu-item { margin-bottom: 24px; }
+
+  .edu-year {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+    margin-bottom: 2px;
+  }
+
+  .edu-inst {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .edu-desc {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* ── SOFTWARE ── */
+  .soft-item {
+    margin-bottom: 16px;
+  }
+
+  .soft-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .soft-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .soft-level {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .soft-bar {
+    height: 3px;
+    background: var(--surface2);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .soft-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    animation: fillBar 1.2s ease forwards;
+    transform-origin: left;
+  }
+
+  @keyframes fillBar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* ── PROJECTS STRIP ── */
+  .projects-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .project-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 0.2s;
+  }
+
+  .project-chip:hover { border-color: var(--accent); }
+
+  .project-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .project-info { flex: 1; }
+
+  .project-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 1px;
+  }
+
+  .project-type {
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  /* ── FOOTER ── */
+  .resume-footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  @media print {
+    body { padding: 0; background: var(--bg); }
+    .resume-wrapper { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="resume-wrapper">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-label">UI/UX Designer · Portfolio</div>
+      <h1 class="hero-name">Priyam<br><span>Makwana</span></h1>
+      <p class="hero-bio">Creative and innovative UI/UX designer specializing in user-centered design — translating complex user needs and business goals into intuitive, visually compelling digital experiences.</p>
+    </div>
+    <div class="hero-contact">
+      <a href="tel:+918989421340" class="contact-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.1 10.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+        +91 89894 21340
+      </a>
+      <a href="mailto:priyammak13@gmail.com" class="contact-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        priyammak13@gmail.com
+      </a>
+      <a href="#" class="contact-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Indore, M.P., India
+      </a>
+    </div>
+  </div>
+
+  <!-- AVAILABILITY -->
+  <div class="avail-bar">
+    <span class="dot"></span>
+    Available for full-time roles &amp; freelance collaborations · 3+ years of professional experience
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-grid">
+
+    <!-- LEFT COLUMN -->
+    <div class="col-left">
+
+      <!-- EXPERIENCE -->
+      <div class="sec-header">
+        <span class="sec-tag">Experience</span>
+        <div class="sec-line"></div>
+      </div>
+
+      <div class="exp-list">
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <span class="exp-role">Sr. UI/UX Designer</span>
+            <span class="exp-period">Sept 2025 – Mar 2026</span>
+          </div>
+          <div class="exp-company">Yunicorn Technologies · Full-time</div>
+          <ul class="exp-bullets">
+            <li>Led end-to-end design of <strong>Pixy</strong> — a consumer-facing app — from initial discovery through launch, owning UX strategy, information architecture, and visual design.</li>
+            <li>Designed and documented a scalable <strong>Admin Dashboard</strong> with role-based access patterns, complex data tables, and real-time monitoring modules.</li>
+            <li>Improved task-completion rates by <strong>38%</strong> through iterative usability testing and data-driven redesigns of core user flows.</li>
+            <li>Established a reusable <strong>design system</strong> in Figma with tokenized color, spacing, and typography to accelerate team delivery by 2×.</li>
+            <li>Mentored junior designers through weekly design critiques and maintained component documentation in Notion.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <span class="exp-role">UI/UX Designer</span>
+            <span class="exp-period">Mar 2025 – Sept 2025</span>
+          </div>
+          <div class="exp-company">Alfyi Designs · Full-time</div>
+          <ul class="exp-bullets">
+            <li>Collaborated with cross-functional teams to redesign core product experiences for <strong>B2B SaaS</strong> clients, reducing user-reported friction by 45%.</li>
+            <li>Crafted high-fidelity prototypes for stakeholder walkthroughs and investor demos with <strong>Figma interactive components</strong>.</li>
+            <li>Conducted heuristic evaluations and moderated <strong>5–8 user interviews</strong> per sprint to continuously validate design assumptions.</li>
+            <li>Delivered responsive web designs optimized for <strong>WCAG 2.1 AA</strong> accessibility standards.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <span class="exp-role">UI/UX Designer</span>
+            <span class="exp-period">2022 – 2024</span>
+          </div>
+          <div class="exp-company">Engineer Master Solutions · Full-time</div>
+          <ul class="exp-bullets">
+            <li>Designed <strong>Jobello</strong> (job recruitment platform) — built persona maps, user journeys, and a full Figma prototype from scratch, onboarding 500+ early users.</li>
+            <li>Created <strong>MindTacker</strong>, a mental wellness app, applying trauma-informed design principles with calming microinteractions and clear information hierarchy.</li>
+            <li>Designed <strong>Hopprz</strong> (dating app) with a focus on trust, safety UX patterns, and playful visual language — shipped to the App Store &amp; Play Store.</li>
+            <li>Produced brand identity assets, icon sets, and marketing collaterals alongside product screens using <strong>Illustrator &amp; Photoshop</strong>.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- SKILLS -->
+      <div class="sec-header">
+        <span class="sec-tag">Core Skills</span>
+        <div class="sec-line"></div>
+      </div>
+
+      <div class="skills-grid">
+        <span class="skill-tag highlight">Wireframing</span>
+        <span class="skill-tag highlight">Prototyping</span>
+        <span class="skill-tag highlight">User Research</span>
+        <span class="skill-tag highlight">Design Systems</span>
+        <span class="skill-tag">User Flows</span>
+        <span class="skill-tag">Journey Mapping</span>
+        <span class="skill-tag">Layout Design</span>
+        <span class="skill-tag">Responsive Design</span>
+        <span class="skill-tag">Problem Solving</span>
+        <span class="skill-tag">Heuristic Evaluation</span>
+        <span class="skill-tag">Usability Testing</span>
+        <span class="skill-tag">Collaboration</span>
+        <span class="skill-tag">Interaction Design</span>
+        <span class="skill-tag">A/B Testing</span>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="col-right">
+
+      <!-- EDUCATION -->
+      <div class="right-section">
+        <div class="sec-header">
+          <span class="sec-tag">Education</span>
+          <div class="sec-line"></div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-year">2022</div>
+          <div class="edu-degree">Diploma in Graphics &amp;<br>UI/UX Design</div>
+          <div class="edu-inst">Future Multimedia, Indore</div>
+          <div class="edu-desc">Hands-on experience in user research, wireframing, and prototyping with Figma &amp; Adobe XD.</div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-year">2019 – 2022</div>
+          <div class="edu-degree">Bachelor of Commerce<br>(B.Com)</div>
+          <div class="edu-inst">DAVV, Indore</div>
+          <div class="edu-desc">Built a foundation in business principles to support data-driven design decisions.</div>
+        </div>
+      </div>
+
+      <!-- SOFTWARE -->
+      <div class="right-section">
+        <div class="sec-header">
+          <span class="sec-tag">Software</span>
+          <div class="sec-line"></div>
+        </div>
+
+        <div class="soft-item">
+          <div class="soft-header"><span class="soft-name">Figma</span><span class="soft-level">Expert</span></div>
+          <div class="soft-bar"><div class="soft-fill" style="width:95%"></div></div>
+        </div>
+        <div class="soft-item">
+          <div class="soft-header"><span class="soft-name">Adobe XD</span><span class="soft-level">Advanced</span></div>
+          <div class="soft-bar"><div class="soft-fill" style="width:85%"></div></div>
+        </div>
+        <div class="soft-item">
+          <div class="soft-header"><span class="soft-name">Photoshop</span><span class="soft-level">Advanced</span></div>
+          <div class="soft-bar"><div class="soft-fill" style="width:80%"></div></div>
+        </div>
+        <div class="soft-item">
+          <div class="soft-header"><span class="soft-name">Illustrator</span><span class="soft-level">Proficient</span></div>
+          <div class="soft-bar"><div class="soft-fill" style="width:72%"></div></div>
+        </div>
+      </div>
+
+      <!-- KEY PROJECTS -->
+      <div class="right-section">
+        <div class="sec-header">
+          <span class="sec-tag">Key Projects</span>
+          <div class="sec-line"></div>
+        </div>
+
+        <div class="projects-strip">
+          <div class="project-chip">
+            <div class="project-dot" style="background:#f5a623;"></div>
+            <div class="project-info">
+              <div class="project-name">Pixy App</div>
+              <div class="project-type">Consumer App · Yunicorn Tech</div>
+            </div>
+          </div>
+          <div class="project-chip">
+            <div class="project-dot" style="background:#ff6b35;"></div>
+            <div class="project-info">
+              <div class="project-name">Jobello</div>
+              <div class="project-type">Job Platform · EMS</div>
+            </div>
+          </div>
+          <div class="project-chip">
+            <div class="project-dot" style="background:#6c63ff;"></div>
+            <div class="project-info">
+              <div class="project-name">MindTacker</div>
+              <div class="project-type">Mental Wellness App · EMS</div>
+            </div>
+          </div>
+          <div class="project-chip">
+            <div class="project-dot" style="background:#e91e8c;"></div>
+            <div class="project-info">
+              <div class="project-name">Hopprz</div>
+              <div class="project-type">Dating App · EMS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="resume-footer">priyammak13@gmail.com &nbsp;·&nbsp; Indore, India &nbsp;·&nbsp; UI/UX Designer · 2026</div>
+
+</div>
+
+</body>
+</html>
